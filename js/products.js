@@ -74,10 +74,10 @@ const products = [
   },
   {
     id: 5,
-    name: "Premium Burqa ~",
+    name: "Premium Burqa ~~",
     category: "Premium Burqa",
     price: 4250,
-    image: "./Product Img/51.jpeg",
+    image: "./Product Img/Model no-GA1023.jpeg",
     imagetwo: "",
     imagethree: "",
     description:
@@ -92,14 +92,14 @@ const products = [
   },
   {
     id: 6,
-    name: "Bridal-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Imported Dubai Abaya ~~",
+    category: "Imported Dubai Abaya",
     price: 5850,
     image: "./Product Img/69.19.png",
     description:
       "A luxurious bridal Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
     fabricDetails: [
-      "",
+      "Model No: ?",
       "Fabric: Imported Armani",
       "Handwork Material: Japan Cutdana with Velvet Leaf",
       "Dupatta: Imported",
@@ -107,12 +107,10 @@ const products = [
   },
   {
     id: 7,
-    name: "Party Wear Abaya ~",
-    category: "Party Wear Abaya",
+    name: "Premium Abaya ~~",
+    category: "Premium Abaya",
     price: 5250,
-    image: "./Product Img/53.png",
-    imagetwo: "./Clean Img/blue1 (3).png",
-    imagethree: "./Clean Img/blue1 (4).png",
+    image: "./Product Img/Model no-GA1021.png",
     description:
       "An elegant party-wear Abaya with a refined silhouette and premium finish, made to make every special occasion feel graceful.",
     fabricDetails: [
@@ -160,10 +158,10 @@ const products = [
   },
   {
     id: 10,
-    name: "Bridal Abaya ~",
-    category: "Bridal Abaya",
+    name: "Party Wear Abaya ~~",
+    category: "Party Wear Abaya",
     price: 4850,
-    image: "./Product Img/80.30.png",
+    image: "./Product Img/Model no-GA1041.png",
     description:
       "A luxurious bridal Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
     fabricDetails: [
@@ -330,10 +328,10 @@ const products = [
   // },
   {
     id: 20,
-    name: "Party Wear Abaya ~",
-    category: "Party Wear Abaya",
+    name: "Imported Dubai Abaya ~~",
+    category: "Imported Dubai Abaya",
     price: 5250,
-    image: "./Product Img/66.16.png",
+    image: "./Product Img/Model no-GA1012.png",
     description:
       "An elegant party-wear Abaya with a refined silhouette and premium finish, made to make every special occasion feel graceful.",
     fabricDetails: [
@@ -345,10 +343,10 @@ const products = [
   },
   {
     id: 21,
-    name: "Luxury Dubai Abaya ~",
-    category: "Luxury Dubai Abaya",
+    name: "Premium Abaya ~~",
+    category: "Premium Abaya",
     price: 4450,
-    image: "./Product Img/67.17.png",
+    image: "./Product Img/Model no-GA1034.png",
     description:
       "Premium Dubai-style Abaya crafted with elegant fabric, luxury finishing and a modern Islamic fashion design. Perfect for casual wear, events and special occasions.",
     fabricDetails: [
@@ -379,8 +377,8 @@ const products = [
   // },
   {
     id: 23,
-    name: "Bridal Abaya ~",
-    category: "Bridal Abaya",
+    name: "Premium Abaya ~~",
+    category: "Premium Abaya",
     price: 4550,
     image: "./Product Img/52.png",
     description:
@@ -413,12 +411,10 @@ const products = [
   // },
   {
     id: 25,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Imported Dubai Abaya ~~",
+    category: "Imported Dubai Abaya",
     price: 2750,
-    image: "./Product Img/71.21.png",
-    imagetwo: "./Clean Img/black1 (3).png",
-    imagethree: "./Clean Img/black1.png",
+    image: "./Product Img/Model no-GA1035.png",
     description:
       "A luxurious bridal Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
     fabricDetails: [
@@ -430,10 +426,10 @@ const products = [
   },
   {
     id: 26,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Premium Abaya ~~",
+    category: "Premium Abaya",
     price: 4650,
-    image: "./Product Img/72.22.png",
+    image: "./Product Img/Model no-GA1036.png",
     description:
       "A luxurious bridal Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
     fabricDetails: [
@@ -480,12 +476,10 @@ const products = [
   },
   {
     id: 29,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Imported Dubai Abaya ~~",
+    category: "Imported Dubai Abaya",
     price: 4250,
-    image: "./Product Img/75.25.png",
-    imagetwo: "./Clean Img/black1 (3).png",
-    imagethree: "./Clean Img/black1.png",
+    image: "./Product Img/Model no-GA1037.png",
     description:
       "A luxurious bridal Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
     fabricDetails: [
@@ -514,10 +508,10 @@ const products = [
   // },
   {
     id: 31,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Premium Abaya ~~",
+    category: "Premium Abaya",
     price: 6250,
-    image: "./Product Img/77.27.png",
+    image: "./Product Img/Model no-GA1038.png",
     description:
       "A luxurious bridal Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
     fabricDetails: [
@@ -529,10 +523,10 @@ const products = [
   },
   {
     id: 32,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Imported Dubai Abaya ~~",
+    category: "Imported Dubai Abaya",
     price: 5850,
-    image: "./Product Img/78.28.png",
+    image: "./Product Img/Model no-GA1039.png",
     description:
       "A luxurious bridal Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
     fabricDetails: [
@@ -544,12 +538,10 @@ const products = [
   },
   {
     id: 33,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Regular Abaya ~~",
+    category: "Regular Abaya",
     price: 2850,
-    image: "./Product Img/79.29.png",
-    imagetwo: "./Clean Img/black1 (3).png",
-    imagethree: "./Clean Img/black1.png",
+    image: "./Product Img/Model no-GA1040.png",
     description:
       "A luxurious bridal Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
     fabricDetails: [
@@ -561,8 +553,8 @@ const products = [
   },
   {
     id: 34,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Premium Abaya ~~",
+    category: "Premium Abaya",
     price: 5200,
     image: "./Product Img/Model no-GA1047.jpeg",
     description:        
@@ -576,8 +568,8 @@ const products = [
   },
    {
     id: 35,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Party Wear Abaya ~~",
+    category: "Party Wear Abaya",
     price: 6200,
     image: "./Product Img/Model no-GA1048.jpeg",
     description:        
@@ -591,8 +583,8 @@ const products = [
   },
   {
     id: 36,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Party Wear Abaya ~",
+    category: "Party Wear Abaya",
     price: 7500,
     image: "./Product Img/Model no-GA1049.jpeg",
     description:        
@@ -606,8 +598,8 @@ const products = [
   },
   {
     id: 37,
-    name: "AVC-Dubai Abaya ~",
-    category: "Bridal-Dubai Abaya",
+    name: "Party Wear Abaya ~~",
+    category: "Party Wear Abaya",
     price: 6800,
     image: "./Product Img/Model no-GA1050.jpeg",
     description:        
