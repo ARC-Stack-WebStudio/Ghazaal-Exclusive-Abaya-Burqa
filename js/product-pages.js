@@ -3,7 +3,7 @@ const PRODUCT_CATEGORIES = [
     "Regular Abaya",
     // "Dubai Abaya",
     "Party Wear Abaya",
-    "Premium Burqa",
+    "Premium Abaya",
     "Imported Dubai Abaya"
 ];
 
