@@ -667,6 +667,81 @@ const products = [
       "Dupatta: Imported",
     ],
   },
+  {
+    id: 43,
+    name: "Regular Abaya ~~",
+    category: "Regular Abaya",
+    price: 3200,
+    image: "./Product Img/Model no-GA1061.jpeg",
+    description:
+      "A Regular Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
+    fabricDetails: [
+      "Model No: GA1061",
+      "Fabric: Amira Gold Nida",
+      "Handwork Material: Japan Cutdana With Poth",
+      "Dupatta: Imported",
+    ],
+  },
+  {
+    id: 44,
+    name: "Regular Abaya ~~",
+    category: "Regular Abaya",
+    price: 2800 ,
+    image: "./Product Img/Model no-GA1062.jpeg",
+    description:
+      "A Regular Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
+    fabricDetails: [
+      "Model No: GA1062",
+      "Fabric: Nida",
+      "Handwork Material: Poth Crystal",
+      "Dupatta: Imported",
+    ],
+  },
+  {
+    id: 45,
+    name: "Regular Abaya ~~",
+    category: "Regular Abaya",
+    price: 3050 ,
+    image: "./Product Img/Model no-GA1063.jpeg",
+    description:
+      "A Regular Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
+    fabricDetails: [
+      "Model No: GA1063",
+      "Fabric: Gold Nida",
+      "Handwork Material: Cutdana",
+      "Dupatta: Imported",
+    ],
+  },
+  {
+    id: 46,
+    name: "Regular Abaya ~~",
+    category: "Regular Abaya",
+    price: 2850 ,
+    image: "./Product Img/Model no-GA1064.jpeg",
+    description:  
+    "A Regular Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
+    fabricDetails: [
+      "Model No: GA1064",
+      "Fabric: Nida",
+      "Handwork Material: Cutdana",
+      "Dupatta: Imported",
+    ],
+  },
+  {
+    id: 47,
+    name: "Regular Abaya ~~",
+    category: "Regular Abaya",
+    price: 3350 ,
+    image: "./Product Img/Model no-GA1065.jpeg",
+    description:  
+    "A Regular Abaya designed with timeless elegance, intricate finishing and a graceful drape for your memorable occasions.",
+    fabricDetails: [
+      "Model No: GA1065",
+      "Fabric: Nida",
+      "Imbroidery: Machine Work",
+      "Dupatta: Imported",
+    ],
+  }
 ];
 
 const whatsappNumber = "919769443142";
