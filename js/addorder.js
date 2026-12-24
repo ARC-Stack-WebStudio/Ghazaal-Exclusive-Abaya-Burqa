@@ -40,11 +40,14 @@
         chennai: { city: "Chennai", state: "Tamil Nadu", pincode: "600001", pincodes: ["600001", "600002", "600003"], shipping: "₹300 - ₹350" },
         hyderabad: { city: "Hyderabad", state: "Telangana", pincode: "500001", pincodes: ["500001", "500002", "500003"], shipping: "₹300 - ₹350" },
         jaipur: { city: "Jaipur", state: "Rajasthan", pincode: "302001", pincodes: ["302001", "302002", "302003"], shipping: "₹300 - ₹350" },
+        kalyan: { city: "Kalyan", state: "Maharashtra", pincode: "421301", pincodes: ["421301"], shipping: "₹100" },
         lucknow: { city: "Lucknow", state: "Uttar Pradesh", pincode: "226001", pincodes: ["226001", "226003", "226010"], shipping: "₹250 - ₹300" },
         mumbai: { city: "Mumbai", state: "Maharashtra", pincode: "400001", pincodes: ["400001", "400002", "400003"], shipping: "₹200 - ₹250" },
         nagpur: { city: "Nagpur", state: "Maharashtra", pincode: "440001", pincodes: ["440001", "440002", "440003"], shipping: "₹250 - ₹300" },
+        "navi mumbai": { city: "Navi Mumbai", state: "Maharashtra", pincode: "400703", pincodes: ["400703"], shipping: "₹200 - ₹250" },
         pune: { city: "Pune", state: "Maharashtra", pincode: "411001", pincodes: ["411001", "411004"], shipping: "₹180 - ₹250" },
-        surat: { city: "Surat", state: "Gujarat", pincode: "395003", pincodes: ["395003", "395007", "395009"], shipping: "₹220 - ₹280" }
+        surat: { city: "Surat", state: "Gujarat", pincode: "395003", pincodes: ["395003", "395007", "395009"], shipping: "₹220 - ₹280" },
+        thane: { city: "Thane", state: "Maharashtra", pincode: "400601", pincodes: ["400601"], shipping: "₹125" }
     };
     const indianStates = [
         "Andaman & Nicobar Islands", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh", "Dadra & Nagar Haveli and Daman & Diu", "Delhi", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jammu & Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Lakshadweep", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Puducherry", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal"
@@ -85,8 +88,8 @@
                 <div class="col-md-4"><label for="city" class="form-label">City *</label><input id="city" name="city" class="form-control" required autocomplete="address-level2" list="citySuggestions"><datalist id="citySuggestions">${Object.values(cityData).map((item) => `<option value="${item.city}"></option>`).join("")}</datalist><div class="invalid-feedback">City must contain only letters and spaces (at least 2 characters).</div></div>
                 <div class="col-md-4"><label for="state" class="form-label">State *</label><input id="state" name="state" class="form-control" required autocomplete="address-level1" list="stateSuggestions"><datalist id="stateSuggestions">${indianStates.map((state) => `<option value="${state}"></option>`).join("")}</datalist><div class="invalid-feedback">Please select a valid Indian state or union territory.</div></div>
                 <div class="col-md-4"><label for="pincode" class="form-label">Pincode *</label><input id="pincode" name="pincode" class="form-control" required inputmode="numeric" autocomplete="postal-code" list="pincodeSuggestions"><datalist id="pincodeSuggestions"></datalist><div class="invalid-feedback">Please enter a valid 6-digit pincode.</div></div>
-                <div class="col-md-6"><label for="country" class="form-label">Country</label><input id="country" name="country" class="form-control" value="India" autocomplete="country-name"></div>
-                <div class="col-md-6"> <label for="shippingCharge" class="form-label"> Shipping Charges </label> <input  id="shippingCharge"  name="shippingCharge"  class="form-control"  readonly  placeholder="Will auto-fill"> </div>
+                <div class="col-md-6"><label for="country" class="form-label">Country</label><input id="country" name="country" class="form-control" value="India" autocomplete="country-name" readonly></div>
+                <div class="col-md-6"> <label for="shippingCharge" class="form-label"> Shipping Charges </label> <input  id="shippingCharge"  name="shippingCharge"  class="form-control"  readonly  placeholder="Will auto-fill" required><div class="invalid-feedback">Shipping charges are not available for this location. Please select another city or contact us.</div> </div>
                 ${cartMode ? "" : `<div class="col-md-3"><label for="size" class="form-label">Size *</label><select id="size" name="size" class="form-select form-control" required><option value="">Select size</option>${sizes.map((size) => `<option value="${escapeHtml(size)}">${escapeHtml(size)}</option>`).join("")}</select><div class="invalid-feedback">Please select a size.</div></div>
                 <div class="col-md-3"><label for="quantity" class="form-label">Quantity *</label><input id="quantity" name="quantity" class="form-control" type="number" min="1" value="1" required inputmode="numeric"><div class="invalid-feedback">Enter a quantity of at least 1.</div></div>`}
             </div>
@@ -124,7 +127,22 @@
         return isValid;
     };
     // Finds optional city-specific delivery suggestions without restricting other Indian cities.
-    const getCityRecord = () => cityData[fields.city.value.trim().toLowerCase()];
+    const normalizeCityName = (value) => value.trim().toLocaleLowerCase("en-IN").replace(/\s+/g, " ");
+    const getCityRecord = () => cityData[normalizeCityName(fields.city.value)];
+    const getShippingAmount = (value) => {
+        const amounts = String(value).match(/\d+(?:\.\d{1,2})?/g)?.map(Number) || [];
+        return amounts.length && amounts.every(Number.isFinite) && amounts[0] > 0 ? amounts[0] : null;
+    };
+    const shippingErrorMessage = "Shipping charges are not available for this location. Please select another city or contact us.";
+    const validateShipping = () => {
+        const city = getCityRecord();
+        const amount = city && shippingCharge.value === city.shipping ? getShippingAmount(city.shipping) : null;
+        shippingCharge.setCustomValidity(amount === null ? shippingErrorMessage : "");
+        shippingCharge.classList.toggle("is-invalid", amount === null);
+        const feedback = shippingCharge.parentElement.querySelector(".invalid-feedback");
+        if (feedback) feedback.textContent = shippingErrorMessage;
+        return amount;
+    };
     // Validates one field so real-time checks and submit checks share the same rules.
     const validateField = (field) => {
         const value = field.value.trim();
@@ -151,7 +169,7 @@
     const updateCitySuggestions = () => {
         const city = getCityRecord();
         if (!city) {
-            if (lastAutofilledCity) {
+            if (fields.city.value.trim() || lastAutofilledCity) {
                 fields.state.value = "";
                 fields.pincode.value = "";
                 shippingCharge.value = "";
@@ -162,6 +180,7 @@
                 });
             }
             lastAutofilledCity = "";
+            validateShipping();
             return;
         }
         fields.city.value = city.city;
@@ -172,6 +191,7 @@
         lastAutofilledCity = city.city;
         validateField(fields.state);
         validateField(fields.pincode);
+        validateShipping();
     };
 
     fields.mobile.value = "+91 ";
@@ -201,7 +221,7 @@
     fields.mobile.addEventListener("input", () => { fields.mobile.value = formatIndianMobile(fields.mobile.value); validateField(fields.mobile); });
     fields.pincode.addEventListener("input", () => { fields.pincode.value = fields.pincode.value.replace(/\D/g, "").slice(0, 6); validateField(fields.pincode); });
     fields.state.addEventListener("input", () => { fields.state.value = toProperCase(fields.state.value); validateField(fields.state); });
-    country.addEventListener("input", () => { country.value = toProperCase(country.value); });
+    country.value = "India";
     [fields.email, fields.size, fields.quantity].filter(Boolean).forEach((field) => field.addEventListener("input", () => validateField(field)));
     fields.city.addEventListener("change", () => { clearTimeout(cityLookupTimer); updateCitySuggestions(); validateField(fields.city); });
     fields.city.addEventListener("blur", () => { clearTimeout(cityLookupTimer); updateCitySuggestions(); });
@@ -211,9 +231,11 @@
 
     const addToCartButton = document.getElementById("addToCart");
     addToCartButton?.addEventListener("click", () => {
-        const selectionIsValid = validateField(fields.size) && validateField(fields.quantity);
+        updateCitySuggestions();
+        const locationIsValid = validateField(fields.city) && validateField(fields.state) && validateField(fields.pincode) && validateShipping() !== null;
+        const selectionIsValid = locationIsValid && validateField(fields.size) && validateField(fields.quantity);
         if (!selectionIsValid) {
-            fields.size.focus();
+            (locationIsValid ? fields.size : (validateShipping() === null ? shippingCharge : fields.city)).focus();
             return;
         }
 
@@ -251,10 +273,10 @@
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         updateCitySuggestions();
-        const allValid = Object.values(fields).every(validateField);
+        const allValid = Object.values(fields).every(validateField) && validateShipping() !== null;
         if (!allValid || !form.checkValidity()) {
             form.classList.add("was-validated");
-            const firstInvalid = Object.values(fields).find((field) => !field.checkValidity());
+            const firstInvalid = [...Object.values(fields), shippingCharge].find((field) => !field.checkValidity());
             firstInvalid?.scrollIntoView({ behavior: "smooth", block: "center" });
             firstInvalid?.focus({ preventScroll: true });
             return;
@@ -266,11 +288,12 @@
             ? cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
             : product.price * quantity;
 
-        // If shippingCharge is an input field
-        const shippingText = shippingCharge.value || "₹0";
-
-        // Extract first amount from "₹50 - ₹100"
-        const shippingAmount = parseInt(shippingText.replace(/[^\d]/g, "")) || 0;
+        const shippingText = shippingCharge.value;
+        const shippingAmount = validateShipping();
+        if (shippingAmount === null) {
+            shippingCharge.focus();
+            return;
+        }
 
         const grandTotal = productTotal + shippingAmount;
         // const message = `🛍️ NEW ORDER\n\n----------------------------------\n\nCustomer Details\n\nName:\n${data.get("customerName")}\n\nMobile:\n${data.get("mobile")}\n\nEmail:\n${data.get("email") || "Not provided"}\n\n----------------------------------\n\nDelivery Address\n\nHouse:\n${data.get("house")}\n\nStreet:\n${data.get("street")}\n\nArea:\n${data.get("area")}\n\nLandmark:\n${data.get("landmark") || "Not provided"}\n\nCity:\n${data.get("city")}\n\nState:\n${data.get("state")}\n\nPincode:\n${data.get("pincode")}\n\nCountry:\n${data.get("country") || "India"}\n\n----------------------------------\n\nProduct Details\n\nProduct:\n${product.name}\n\nPrice:\n₹${product.price}\n\nSize:\n${data.get("size")}\n\nQuantity:\n${quantity}\n\nFabric:\n${fabric}\n\nCategory:\n${category}\n\n----------------------------------\n\nTotal Price\n\n₹ ${product.price * quantity}\n\n----------------------------------\n\nThank You.`;
